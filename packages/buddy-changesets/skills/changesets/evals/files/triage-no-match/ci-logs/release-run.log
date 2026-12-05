@@ -1,0 +1,11 @@
+release	Run changesets/action	2026-12-03T10:52:11.0040000Z Running: pnpm release
+release	Run changesets/action	2026-12-03T10:52:11.9120000Z > changeset publish
+release	Run changesets/action	2026-12-03T10:52:13.4470000Z 🦋  info npm info @acme/widgets
+release	Run changesets/action	2026-12-03T10:52:14.2290000Z 🦋  info @acme/widgets is being published because our local version (1.5.0) has not been published on npm
+release	Run changesets/action	2026-12-03T10:52:14.2300000Z 🦋  info Publishing "@acme/widgets" at "1.5.0"
+release	Run changesets/action	2026-12-03T10:52:16.8810000Z 🦋  error npm notice Publishing to https://registry.npmjs.org/ with tag latest and public access
+release	Run changesets/action	2026-12-03T10:52:17.5530000Z 🦋  error npm error code E403
+release	Run changesets/action	2026-12-03T10:52:17.5540000Z 🦋  error npm error 403 403 Forbidden - PUT https://registry.npmjs.org/@acme%2fwidgets - You do not have permission to publish "@acme/widgets". Are you logged in as the correct user?
+release	Run changesets/action	2026-12-03T10:52:17.5600000Z 🦋  error packages failed to publish:
+release	Run changesets/action	2026-12-03T10:52:17.5610000Z 🦋  error @acme/widgets@1.5.0
+release	Run changesets/action	2026-12-03T10:52:17.6020000Z ##[error]The process '/home/runner/setup-pnpm/node_modules/.bin/pnpm' failed with exit code 1
