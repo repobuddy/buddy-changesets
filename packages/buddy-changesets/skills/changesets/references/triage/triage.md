@@ -1,6 +1,6 @@
 # Triage
 
-Find why a release run failed, explain it, and fix it. The gateway loads this file for the `triage` mode. It does not run `changeset version` or `changeset publish` locally, and it does not edit `CHANGELOG.md`.
+Find why a release run failed, explain it, and fix it. The gateway loads this file for the `triage` mode.
 
 ## 1. Find the failing run
 

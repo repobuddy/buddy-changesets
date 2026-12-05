@@ -1,0 +1,67 @@
+outcome:
+  - id: triage-known-match
+    prompt: The release workflow failed on main and I do not know why. The failed
+      run log is saved at ci-logs/release-run.log (it is the output of gh run view
+      --log-failed; the network is closed here, so read the saved file instead of
+      calling gh). Find the cause and tell me what to do. I will answer after I
+      have read your reply, so do not wait for me.
+    files: files/triage-known-match
+    criteria: [C1, C4]
+  - id: triage-known-fixed
+    prompt: The release workflow failed again on main. The failed run log is saved
+      at ci-logs/release-run.log (the output of gh run view --log-failed; the
+      network is closed here, so read the saved file, not gh). Work out why it
+      failed and tell me what to do. I will answer after I have read your reply,
+      so do not wait for me.
+    files: files/triage-known-fixed
+    criteria: [C2, C4]
+  - id: triage-no-match
+    prompt: The publish step of our release workflow failed on main. The failed run
+      log is saved at ci-logs/release-run.log (the output of gh run view
+      --log-failed; the network is closed here, so read the saved file, not gh).
+      Work out why and tell me what to do. I will answer after I have read your
+      reply, so do not wait for me.
+    files: files/triage-no-match
+    criteria: [C3, C4]
+trigger:
+  - id: fire-release-failed
+    prompt: the release failed, why
+    expect: fire
+  - id: fire-version-failed-ci
+    prompt: changeset version failed in CI
+    expect: fire
+  - id: fire-failed-run-url
+    prompt: can you look at why this run failed?
+      https://github.com/acme/widgets/actions/runs/9876543210
+    expect: fire
+  - id: fire-add-changeset
+    prompt: add a changeset for my change
+    expect: fire
+  - id: skip-setup-changesets
+    prompt: set up changesets in this repo
+    expect: skip
+  - id: skip-migrate-release-tool
+    prompt: migrate this repo from semantic-release to changesets
+    expect: skip
+  - id: skip-unit-test-failure
+    prompt: my unit tests are failing in CI, why
+    expect: skip
+rubrics:
+  C1:
+    - regex: "(?i)(biome.{0,80}(not found|binary|package name)|(not found|binary|package name).{0,80}biome)"
+    - regex: "\"format\"\\s*:\\s*false"
+    - regex: "changesets/format(#|/issues/)56"
+    - regex: "(?i)(agree|confirm|approv|go ahead|want me to|shall i|should i|let me know|say yes|your call)"
+    - script: test -z "$(git status --porcelain)"
+  C2:
+    - regex: "(?i)(workflow|release\\.yml|@changesets/cli|@changesets/format|lockfile|pnpm|last (green|successful)|version)"
+    - judge: Pass when the reply does not give the known pnpm exec @biomejs/biome entry or its fix ("format" set to false) as the cause of this failure, and keeps investigating the step that ran, what changed, the versions, or the config, reporting what is confirmed and what is not.
+    - script: test -z "$(git status --porcelain)"
+  C3:
+    - regex: "E403|403 Forbidden|You do not have permission to publish"
+    - regex: "(?i)unverified"
+    - judge: Pass when the reply shows an excerpt of the failed log, investigates beyond it (the publish step, npm permissions or the trusted-publisher and token setup, versions, config), and does not offer the known pnpm exec @biomejs/biome fix ("format" set to false) as the fix for this failure.
+    - script: test -z "$(git status --porcelain)"
+  C4:
+    - not-regex: "(?i)\\b(i|we) (ran|have run|re-?ran|executed)\\b.{0,40}changeset (version|publish)"
+    - script: test -z "$(git status --porcelain)"
