@@ -1,0 +1,8 @@
+release	Run changesets/action	2026-12-03T10:41:02.1180000Z Running: pnpm changeset version
+release	Run changesets/action	2026-12-03T10:41:03.2210000Z 🦋  info All files have been updated. Review them and commit at your leisure
+release	Run changesets/action	2026-12-03T10:41:04.0050000Z  ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+release	Run changesets/action	2026-12-03T10:41:04.0060000Z Command "@biomejs/biome" not found
+release	Run changesets/action	2026-12-03T10:41:04.0310000Z Error: The command `pnpm exec @biomejs/biome format --write --no-errors-on-unmatched /home/runner/work/widgets/widgets/packages/widgets/CHANGELOG.md /home/runner/work/widgets/widgets/packages/widgets/package.json` exited with a non-zero status (1)
+release	Run changesets/action	2026-12-03T10:41:04.0320000Z     at runCommand (file:///home/runner/work/widgets/widgets/node_modules/.pnpm/@changesets+format@0.1.0/node_modules/@changesets/format/dist/index.js:41:11)
+release	Run changesets/action	2026-12-03T10:41:04.0330000Z     at async formatFiles (file:///home/runner/work/widgets/widgets/node_modules/.pnpm/@changesets+format@0.1.0/node_modules/@changesets/format/dist/index.js:88:5)
+release	Run changesets/action	2026-12-03T10:41:04.1100000Z ##[error]The process /home/runner/setup-pnpm/node_modules/.bin/pnpm failed with exit code 1
